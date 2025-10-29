@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wall - Education Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #2c563d; /* Light grey background */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center; /* Center the wall on the page */
+}
+
+.wall-container {
+    width: 100%;
+    max-width: 600px; /* Typical width for a feed/wall */
+    background-color: #e0fdd0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* Header Styling */
+.wall-header {
+    text-align: center;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    color: #08843a; /* Primary blue for education theme */
+}
+
+/* Post Creation Area */
+.post-creator {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.post-creator textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    box-sizing: border-box;
+    resize: vertical;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.post-button {
+    background-color: #28a745; /* Green for action */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    float: right;
+}
+
+.post-button:hover {
+    background-color: #218838;
+}
+
+/* Individual Post Styling */
+.post {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.timestamp {
+    color: #999;
+}
+
+.post-content {
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* Specific Post Type Styling */
+.announcement {
+    border-left: 5px solid #ff8707; /* Yellow border for importance */
+    
+}
+
+.question {
+    border-left: 5px solid #17b81a; /* Teal border for questions */
+}
+
+.shared-content-preview {
+    border: 1px solid #eee;
+    padding: 10px;
+    background-color: #f9f9f9;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+/* Post Actions (Comment/Share links) */
+.post-actions a {
+    text-decoration: none;
+    color: #10a635;
+    margin-right: 15px;
+    font-size: 13px;
+}
+
+.post-actions a:hover {
+    text-decoration: underline;
+}
+</style>
+<body>
+    <div class="wall-container">
+        <header class="wall-header">
+            <h1>StudiHub Wall 📚</h1>
+        </header>
+
+        <div class="post-creator">
+            <textarea placeholder="Share a question, link, or thought with your classmates..." rows="3"></textarea>
+            <button class="post-button">Post Update</button>
+        </div>
+
+        <main class="feed">
+            <article class="post announcement">
+                <div class="post-header">
+                    <span class="user-name">Ms. Davis (Instructor)</span>
+                    <span class="timestamp">1 hour ago</span>
+                </div>
+                <p class="post-content">Don't forget the *Module 3 Quiz* is due this Friday! Please review the study guide I attached last week. Good luck!</p>
+                <div class="post-actions">
+                    <a href="#">Comment (12)</a>
+                    <a href="#">Mark as Read</a>
+                </div>
+            </article>
+
+            <article class="post question">
+                <div class="post-header">
+                    <span class="user-name">Alex M.</span>
+                    <span class="timestamp">30 minutes ago</span>
+                </div>
+                <p class="post-content">Does anyone know where I can find a good tutorial on *vector calculus*? The textbook examples are confusing me. Any link would be helpful!</p>
+                <div class="post-actions">
+                    <a href="#">Comment (5)</a>
+                    <a href="#">Share</a>
+                </div>
+            </article>
+
+            <article class="post shared-link">
+                <div class="post-header">
+                    <span class="user-name">Jordan P.</span>
+                    <span class="timestamp">10 minutes ago</span>
+                </div>
+                <p class="post-content">Found this fantastic link on the history of the printing press. Very relevant to our current unit!</p>
+                <div class="shared-content-preview">
+                    *Resource:* A Brief History of Printing Technology
+                </div>
+                <div class="post-actions">
+                    <a href="#">Comment (2)</a>
+                    <a href="#">Share</a>
+                </div>
+            </article>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Forum</title>
+</head>
+<style>
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #4a6d4d; /* Very light blue/gray background */
+    margin: 0;
+    padding: 30px 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.forum-container {
+    width: 100%;
+    max-width: 800px; /* Wider than the 'My Wall' for more content */
+    background-color: #d5f2da;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+/* Header Styling */
+.forum-header {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #07b541; /* Primary blue divider */
+}
+
+.forum-header h1 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.forum-header p {
+    color: #958080;
+    font-size: 1.1em;
+}
+
+/* Submission Area Styling */
+.new-topic {
+    background-color: #e9f0ff; /* Light blue background for the submission box */
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 6px;
+    border: 1px solid #cce0ff;
+}
+
+.new-topic input, 
+.new-topic textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #10ad23;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.new-topic textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    background-color: #05ad21;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #015c03;
+}
+
+/* Individual Topic Post Styling */
+.topic-post {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.topic-header h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 5px;
+}
+
+.author, .date {
+    font-size: 0.9em;
+    color: #777;
+    margin-right: 15px;
+}
+
+.topic-content {
+    margin: 15px 0;
+    line-height: 1.6;
+    color: #444;
+}
+
+.topic-meta .replies {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #21bc45; /* Green for activity/replies */
+}
+
+/* Interaction Links Styling */
+.topic-actions {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.topic-actions a {
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.95em;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.action-like {
+    color: #dc3545; /* Reddish for Like */
+    border: 1px solid #dc3545;
+}
+
+.action-like:hover {
+    background-color: #ee0b62;
+    color: white;
+}
+
+.action-reply {
+    color: #23b42c; /* Blue for Reply */
+    margin-left: 10px;
+    border: 1px solid #04b032;
+}
+
+.action-reply:hover {
+    background-color: #09c322;
+    color: white;
+}
+</style>
+<body>
+    <div class="forum-container">
+        <header class="forum-header">
+            <h1>Community Discussion Forum 💬</h1>
+            <p>Share your ideas, ask questions, and connect with peers.</p>
+        </header>
+
+        <div class="new-topic">
+            <input type="text" placeholder="Enter Topic Title...">
+            <textarea placeholder="Start a new discussion here..." rows="4"></textarea>
+            <button class="submit-button">Post New Topic</button>
+        </div>
+
+        <main class="topic-list">
+            
+            <article class="topic-post">
+                <div class="topic-header">
+                    <h2>The Future of AI in Education</h2>
+                    <span class="author">Posted by: Prof. Kim</span>
+                    <span class="date">October 25, 2025</span>
+                </div>
+                <p class="topic-content">What are your thoughts on integrating generative AI tools into the curriculum? Specifically, how can we leverage it for personalized learning without compromising academic integrity?</p>
+                
+                <div class="topic-meta">
+                    <span class="replies">35 Replies</span>
+                </div>
+                
+                <div class="topic-actions">
+                    <a href="#" class="action-like">👍 Like (15)</a>
+                    <a href="#" class="action-reply">↩ Reply</a>
+                </div>
+            </article>
+
+            <article class="topic-post">
+                <div class="topic-header">
+                    <h2>Best Resources for Python Beginners</h2>
+                    <span class="author">Posted by: Alex P.</span>
+                    <span class="date">October 27, 2025</span>
+                </div>
+                <p class="topic-content">I'm just starting with Python programming. Can anyone recommend the best free online courses or documentation sites for complete beginners? Thanks in advance!</p>
+                
+                <div class="topic-meta">
+                    <span class="replies">12 Replies</span>
+                </div>
+                
+                <div class="topic-actions">
+                    <a href="#" class="action-like">👍 Like (28)</a>
+                    <a href="#" class="action-reply">↩ Reply</a>
+                </div>
+            </article>
+
+        </main>
+    </div>
+</body>
+</html>

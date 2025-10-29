@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Educational Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #048961 0%, #05876d 50%, #02625f 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #068b5d;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+            position: relative; /* for the search icon */
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 20px 12px 42px; /* leave space for icon */
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: #068b5d;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6;
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .auth-dashboard {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #226f3c;
+            border: 2px solid #068b5d;
+        }
+
+        .btn-login:hover {
+            background-color: #51c090;
+            color: white;
+        }
+
+        .btn-register {
+            background-color: #068b5d;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background-color: #068b5d;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .hero-image {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            color: #068b5d;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .services-section {
+            margin-bottom: 40px;
+        }
+
+        .services-title {
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: #068b5d;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #068b5d;
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: #068b5d;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .contact-item span {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-container {
+                max-width: 100%;
+                margin: 10px 0;
+            }
+
+            .auth-dashboard {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <div class="header">
+        <div class="nav-container">
+            <div class="logo">📚 Studihub</div>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-bar" placeholder="Search services, courses, or topics...">
+            </div>
+            <div class="auth-dashboard">
+                <button class="btn btn-login">Login</button>
+                <a href="registration.html" class="btn btn-register">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section with Image and Description -->
+        <div class="hero-section">
+            <div class="hero-image">
+                <img src="https://i.pinimg.com/1200x/31/e6/02/31e6022fc7dfdd92b2a24d12975f7ea7.jpg">
+            </div>
+            <div class="hero-content">
+                <h1>Welcome to Studihub</h1>
+                <p>
+                    Our platform provides comprehensive educational services to enhance learning, collaboration, and knowledge sharing. 
+                    Whether you're preparing for exams, engaging in discussions, accessing academic resources, or managing your academic profile, 
+                    we offer integrated solutions to support your educational journey. Experience seamless digital learning with our suite of 
+                    innovative tools designed for students, educators, and institutions.
+                </p>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="services-section">
+            <h2 class="services-title">Our Services</h2>
+            <div class="services-grid">
+                <!-- e-Exam Service -->
+                <a href="e-exam.html" class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>e-Exam</h3>
+                    <p>Take online examinations with secure and efficient testing environment</p>
+                </a>
+
+                <!-- Openforum Service -->
+                <a href="#" class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>Openforum</h3>
+                    <p>Join discussions and share ideas with peers and educators</p>
+                </a>
+
+                <!-- e-Repository Service -->
+                <a href="e-repository.html" class="service-card">
+                    <div class="service-icon">💻📝</div>
+                    <h3>e-Repository</h3>
+                    <p>Access and manage academic resources and documents</p>
+                </a>
+
+                <!-- MyWall Service -->
+                <a href="mywall.html" class="service-card">
+                    <div class="service-icon">📌</div>
+                    <h3>MyWall</h3>
+                    <p>Personal academic dashboard and profile management</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <!-- About Section -->
+            <div class="footer-section">
+                <h3>About Studihub</h3>
+                <p>
+                    Your comprehensive educational platform providing e-Exam, Openforum, 
+                    e-Repository, and MyWall services to enhance your learning journey.
+                </p>
+            </div>
+
+            <!-- Quick Links Section -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="e-exam.html">📝 e-Exam</a></li>
+                    <li><a href="#">💬 Openforum</a></li>
+                    <li><a href="e-repository.html">💻📝 e-Repository</a></li>
+                    <li><a href="mywall.html">📌 MyWall</a></li>
+                    <li><a href="registration.html">Register</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us Section -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:contact@studihub.com" style="text-decoration: none; color: rgba(255, 255, 255, 0.8);">contact@studihub.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <a href="tel:+1234567890" style="text-decoration: none; color: rgba(255, 255, 255, 0.8);">+1 (234) 567-890</a>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span style="color: rgba(255, 255, 255, 0.8);">123 Education Street, Learning City, LC 12345</span>
+                </div>
+                <div class="contact-item">
+                    <span>🕒</span>
+                    <span style="color: rgba(255, 255, 255, 0.8);">Mon-Fri: 9:00 AM - 6:00 PM</span>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="footer-links">
+                    <li><a href="#">📘 Facebook</a></li>
+                    <li><a href="#">🐦 Twitter</a></li>
+                    <li><a href="#">📷 Instagram</a></li>
+                    <li><a href="#">💼 LinkedIn</a></li>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Studihub. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </div>
+</body>
+</html>
+
